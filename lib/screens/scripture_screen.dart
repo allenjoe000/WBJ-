@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../models/scripture.dart';
+import '../ui/app_theme.dart';
 
 class ScriptureScreen extends StatefulWidget {
   const ScriptureScreen({super.key});
@@ -156,32 +158,38 @@ class _ScriptureScreenState extends State<ScriptureScreen> {
 
   Widget _buildScriptureCard(Scripture scripture) {
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      elevation: 4,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Reference
             Text(
               scripture.reference,
-              style: const TextStyle(
+              style: GoogleFonts.montserrat(
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
-                color: Colors.deepPurple,
+                fontSize: 18,
+                color: AppColors.primary,
+                letterSpacing: 0.5,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
 
             // Scripture Text
             Text(
               scripture.text,
-              style: const TextStyle(
-                fontSize: 14,
+              style: GoogleFonts.montserrat(
+                fontSize: 15,
                 fontStyle: FontStyle.italic,
+                color: Colors.black87,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
 
             // Version and Actions
             Row(
@@ -189,7 +197,7 @@ class _ScriptureScreenState extends State<ScriptureScreen> {
               children: [
                 Text(
                   scripture.version,
-                  style: const TextStyle(
+                  style: GoogleFonts.montserrat(
                     fontSize: 12,
                     color: Colors.grey,
                   ),

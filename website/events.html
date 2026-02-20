@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events — WBJ Ministries</title>
+  <link rel="icon" href="assets/images/wbj_logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/wbj_logo.png" alt="WBJ Logo" class="nav-logo">
+      <span class="nav-title">WBJ <span>Ministries</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="scripture.html">Scripture</a></li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="worship.html">Worship</a></li>
+      <li><a href="prayer.html">Prayer</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <h1><i class="fas fa-calendar-alt"></i> Events</h1>
+  <p>Join us for worship, fellowship, and community</p>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:800px">
+    <div class="section-header fade-up">
+      <h2>Upcoming Events</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <!-- Sunday Service -->
+    <div class="card event-card fade-up" style="margin-bottom:1.5rem">
+      <div class="event-date">
+        <span class="day">SUN</span>
+        <span class="month">Weekly</span>
+      </div>
+      <div class="event-details">
+        <span class="event-badge badge-upcoming">UPCOMING</span>
+        <h3 style="margin-top:0.5rem; font-size:1.15rem">Sunday Service</h3>
+        <p style="color:var(--text-light); font-size:0.9rem; margin-top:0.3rem">Weekly Sunday worship and prayer service.</p>
+        <p style="color:var(--text-light); font-size:0.85rem; margin-top:0.5rem"><i class="fas fa-map-marker-alt"></i> Main Chapel, 123 Faith Street</p>
+        <div class="capacity-bar"><div class="capacity-fill" style="width:50%"></div></div>
+        <p style="font-size:0.8rem; color:var(--text-light)">250/500 registered</p>
+      </div>
+    </div>
+
+    <!-- Bible Study -->
+    <div class="card event-card fade-up" style="margin-bottom:1.5rem">
+      <div class="event-date">
+        <span class="day">WED</span>
+        <span class="month">Weekly</span>
+      </div>
+      <div class="event-details">
+        <span class="event-badge badge-upcoming">UPCOMING</span>
+        <h3 style="margin-top:0.5rem; font-size:1.15rem">Bible Study Group</h3>
+        <p style="color:var(--text-light); font-size:0.9rem; margin-top:0.3rem">Deep dive into Scripture with community discussion.</p>
+        <p style="color:var(--text-light); font-size:0.85rem; margin-top:0.5rem"><i class="fas fa-map-marker-alt"></i> Fellowship Hall</p>
+        <div class="capacity-bar"><div class="capacity-fill" style="width:50%"></div></div>
+        <p style="font-size:0.8rem; color:var(--text-light)">25/50 registered</p>
+      </div>
+    </div>
+
+    <!-- Youth Retreat -->
+    <div class="card event-card fade-up" style="margin-bottom:1.5rem">
+      <div class="event-date">
+        <span class="day">MAR</span>
+        <span class="month">2026</span>
+      </div>
+      <div class="event-details">
+        <span class="event-badge badge-upcoming">UPCOMING</span>
+        <h3 style="margin-top:0.5rem; font-size:1.15rem">Youth Retreat</h3>
+        <p style="color:var(--text-light); font-size:0.9rem; margin-top:0.3rem">Weekend retreat for youth ages 13-18.</p>
+        <p style="color:var(--text-light); font-size:0.85rem; margin-top:0.5rem"><i class="fas fa-map-marker-alt"></i> Mountain Camp Grounds</p>
+        <div class="capacity-bar"><div class="capacity-fill" style="width:45%"></div></div>
+        <p style="font-size:0.8rem; color:var(--text-light)">45/100 registered</p>
+        <a href="#" class="btn btn-primary" style="margin-top:0.75rem; padding:8px 20px; font-size:0.85rem"><i class="fas fa-user-plus"></i> Register Now</a>
+      </div>
+    </div>
+
+    <!-- Past Event -->
+    <div class="section-header fade-up" style="margin-top:3rem">
+      <h2>Past Events</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="card event-card fade-up" style="margin-bottom:1.5rem; opacity:0.75">
+      <div class="event-date" style="background:linear-gradient(135deg, #6b7280, #9ca3af)">
+        <span class="day">FEB</span>
+        <span class="month">2026</span>
+      </div>
+      <div class="event-details">
+        <span class="event-badge badge-past">PAST</span>
+        <h3 style="margin-top:0.5rem; font-size:1.15rem">Outreach Community Event</h3>
+        <p style="color:var(--text-light); font-size:0.9rem; margin-top:0.3rem">Sharing the gospel and serving our community.</p>
+        <p style="color:var(--text-light); font-size:0.85rem; margin-top:0.5rem"><i class="fas fa-map-marker-alt"></i> Central Park</p>
+        <div class="capacity-bar"><div class="capacity-fill" style="width:64%"></div></div>
+        <p style="font-size:0.8rem; color:var(--text-light)">128/200 attended</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 WBJ Ministries. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'ui/app_theme.dart';
 import 'screens/home_screen.dart';
 import 'screens/about_screen.dart';
 import 'screens/sermon_screen.dart';
@@ -27,12 +29,52 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'WBJ Ministries',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          colorScheme: ColorScheme(
+            brightness: Brightness.light,
+            primary: AppColors.primary,
+            onPrimary: Colors.white,
+            secondary: AppColors.secondary,
+            onSecondary: Colors.white,
+            background: AppColors.background,
+            onBackground: Colors.black,
+            surface: Colors.white,
+            onSurface: Colors.black,
+            error: Colors.red,
+            onError: Colors.white,
+          ),
           useMaterial3: true,
-          appBarTheme: AppBarTheme(
-            backgroundColor: Colors.deepPurple.shade700,
+          scaffoldBackgroundColor: AppColors.background,
+          textTheme: GoogleFonts.montserratTextTheme(),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
             elevation: 0,
+          ),
+          cardTheme: CardThemeData(
+            color: Colors.white,
+            elevation: 4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            margin: const EdgeInsets.all(AppSpacing.md),
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.accent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              textStyle: GoogleFonts.montserrat(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+              elevation: 2,
+              padding: const EdgeInsets.symmetric(
+                vertical: AppSpacing.sm,
+                horizontal: AppSpacing.lg,
+              ),
+            ),
           ),
         ),
         home: Consumer<AuthProvider>(
@@ -78,9 +120,11 @@ class _BottomNavigationState extends State<BottomNavigation> {
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.deepPurple.shade700,
-        selectedItemColor: Colors.amber.shade700,
+        backgroundColor: AppColors.primary,
+        selectedItemColor: AppColors.accent,
         unselectedItemColor: Colors.white70,
+        selectedLabelStyle: GoogleFonts.montserrat(fontWeight: FontWeight.bold),
+        unselectedLabelStyle: GoogleFonts.montserrat(),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Scripture'),

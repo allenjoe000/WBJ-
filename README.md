@@ -1,6 +1,29 @@
-# Christian Evangelism Ministry App
+# WBJ Ministries Mobile App
 
-A comprehensive Flutter application designed for Christian Evangelism ministries to engage with their community through sermons, worship music, scripture, prayer requests, events, and more.
+> **Tagline:** "Uncompromised Anointing!!"
+
+A Flutter-based Android mobile application for We Belong to Jesus Ministries — enabling spiritual engagement, prayer, event management, and community connection.
+
+**Version:** 1.0.0 | **Platform:** Android 5.0+ | **Status:** Production Ready
+
+## ✨ Design & Branding
+
+### Elite UI/UX Theme
+- **Brand Palette:** Deep Purple (#4B0082) primary, Indigo (#5A3E9E) secondary, Gold (#D4AF37) accent
+- **Typography:** Google Fonts Montserrat for premium, modern aesthetic
+- **Spacing System:** Consistent 8px, 16px, 24px, 32px increments via `AppSpacing`
+- **Border Radius:** 20px rounded corners on all cards and buttons for softer, elite feel
+- **Card Elevation:** 4px elevation with subtle shadows for depth
+- **Gradient Backgrounds:** Linear gradients on authentication and headers
+- **Micro-interactions:** Button scale animations on press for tactile feedback
+- **Logo:** SVG-based logo with Hero animations for elegant transitions
+- **Lottie Animations:** Loading, success, and empty state animations (Ready for custom JSON files)
+
+### Color System (`AppColors`)
+- `primary`: Deep Purple - Main brand color
+- `secondary`: Indigo - Secondary accent
+- `accent`: Gold - Call-to-action buttons
+- `background`: Light lavender - Scaffold background
 
 ## Features
 
@@ -8,14 +31,16 @@ A comprehensive Flutter application designed for Christian Evangelism ministries
 - User registration and login system
 - Secure session management
 - User profile information
+- Elite gradient login screen with Hero logo animation
 
 ### 📱 Core Modules
 
 1. **Home Screen**
    - Welcome banner
    - Daily scripture
-   - Quick access cards for main features
+   - Quick access cards for main features (modern rounded design)
    - Upcoming events preview
+   - Modern card-based UI
 
 2. **Scripture/Bible Section**
    - Browse bible verses from multiple versions (NIV, NKJV, ESV, KJV)
@@ -23,6 +48,7 @@ A comprehensive Flutter application designed for Christian Evangelism ministries
    - Add custom scriptures
    - Share and save favorite verses
    - Reference-based organization
+   - Elegant card design with gold accents
 
 3. **Sermon Videos**
    - View sermon listings with thumbnails
@@ -30,6 +56,7 @@ A comprehensive Flutter application designed for Christian Evangelism ministries
    - Watch sermon videos via YouTube integration
    - Save sermons to favorites
    - Share sermons with others
+   - Hero play button animation
 
 4. **Worship Music**
    - Browse worship songs and hymns
@@ -37,6 +64,7 @@ A comprehensive Flutter application designed for Christian Evangelism ministries
    - Video/music playback
    - Save and share worship music
    - Organized by date
+   - Rounded card design with elevation
 
 5. **Prayer Requests**
    - Submit prayer requests

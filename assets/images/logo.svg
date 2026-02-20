@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="100" fill="#4B0082" opacity="0.1"/>
+  
+  <!-- Church/Cross Icon -->
+  <g transform="translate(100, 100)">
+    <!-- Cross -->
+    <rect x="-8" y="-35" width="16" height="70" fill="#4B0082"/>
+    <rect x="-30" y="-8" width="60" height="16" fill="#4B0082"/>
+    
+    <!-- Church Base -->
+    <path d="M -50 10 L 50 10 L 50 50 L -50 50 Z" fill="none" stroke="#4B0082" stroke-width="3"/>
+    
+    <!-- Steeple -->
+    <polygon points="0,-60 -15,-30 15,-30" fill="#D4AF37" opacity="0.8"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="100" y="170" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#4B0082">WBJ Ministries</text>
+</svg>

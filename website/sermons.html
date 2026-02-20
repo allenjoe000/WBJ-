@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sermons — WBJ Ministries</title>
+  <link rel="icon" href="assets/images/wbj_logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/wbj_logo.png" alt="WBJ Logo" class="nav-logo">
+      <span class="nav-title">WBJ <span>Ministries</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="scripture.html">Scripture</a></li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="worship.html">Worship</a></li>
+      <li><a href="prayer.html">Prayer</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <h1><i class="fas fa-video"></i> Sermons</h1>
+  <p>Powerful messages to strengthen your faith</p>
+</section>
+
+<!-- Video Modal -->
+<div class="modal-overlay" id="videoModal">
+  <button class="modal-close" onclick="closeVideo()"><i class="fas fa-times"></i></button>
+  <div class="modal">
+    <div class="modal-video">
+      <iframe id="videoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+
+      <!-- Faith Sustains -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('B2gm6UEJXLA')">
+          <img src="https://img.youtube.com/vi/B2gm6UEJXLA/hqdefault.jpg" alt="Faith Sustains">
+          <div class="play-overlay">
+            <div class="play-icon"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Faith Sustains</h3>
+          <p class="artist"><i class="fas fa-user"></i> Alwyn Moses D</p>
+          <p class="desc">A powerful message on how faith sustains us through life's challenges and strengthens our connection with God.</p>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap">
+            <a href="https://www.youtube.com/watch?v=B2gm6UEJXLA" target="_blank" class="btn btn-youtube" style="padding:8px 20px; font-size:0.85rem"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bold Faith -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('e4WTZSkYbno')">
+          <img src="https://img.youtube.com/vi/e4WTZSkYbno/hqdefault.jpg" alt="Bold Faith">
+          <div class="play-overlay">
+            <div class="play-icon"><i class="fas fa-play"></i></div>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Bold Faith</h3>
+          <p class="artist"><i class="fas fa-user"></i> Alwyn Moses D</p>
+          <p class="desc">Discover the courage and strength that comes from placing bold faith in God's promises and purpose.</p>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap">
+            <a href="https://www.youtube.com/watch?v=e4WTZSkYbno" target="_blank" class="btn btn-youtube" style="padding:8px 20px; font-size:0.85rem"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 WBJ Ministries. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

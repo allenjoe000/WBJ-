@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer — WBJ Ministries</title>
+  <link rel="icon" href="assets/images/wbj_logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/wbj_logo.png" alt="WBJ Logo" class="nav-logo">
+      <span class="nav-title">WBJ <span>Ministries</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="scripture.html">Scripture</a></li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="worship.html">Worship</a></li>
+      <li><a href="prayer.html">Prayer</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <h1><i class="fas fa-praying-hands"></i> Prayer Requests</h1>
+  <p>Join the community in lifting up one another in prayer</p>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:800px">
+
+    <!-- Prayer Request 1 -->
+    <div class="card prayer-card fade-up" style="margin-bottom:1.5rem">
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem">
+          <h3 style="font-size:1.15rem">Healing for John's Family</h3>
+          <span class="prayer-count"><i class="fas fa-hands-praying"></i> 3 people praying</span>
+        </div>
+        <p style="color:var(--text-light); margin-bottom:0.75rem">Please pray for John's family who is going through a health crisis.</p>
+        <div class="prayer-meta">
+          <i class="fas fa-user-circle"></i> Anonymous
+        </div>
+      </div>
+    </div>
+
+    <!-- Prayer Request 2 -->
+    <div class="card prayer-card fade-up" style="margin-bottom:1.5rem">
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem">
+          <h3 style="font-size:1.15rem">Job Opportunity</h3>
+          <span class="prayer-count"><i class="fas fa-hands-praying"></i> 2 people praying</span>
+        </div>
+        <p style="color:var(--text-light); margin-bottom:0.75rem">Praying for guidance in a job search and the right opportunity.</p>
+        <div class="prayer-meta">
+          <i class="fas fa-user-circle"></i> Sarah
+        </div>
+      </div>
+    </div>
+
+    <!-- Prayer Request 3 -->
+    <div class="card prayer-card fade-up" style="margin-bottom:1.5rem">
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem">
+          <h3 style="font-size:1.15rem">Strength During Difficult Times</h3>
+          <span class="prayer-count"><i class="fas fa-hands-praying"></i> 4 people praying</span>
+        </div>
+        <p style="color:var(--text-light); margin-bottom:0.75rem">Please pray for strength and peace during personal trials.</p>
+        <div class="prayer-meta">
+          <i class="fas fa-user-circle"></i> Michael
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Prayer Request Form -->
+    <div class="card fade-up" style="margin-top:3rem">
+      <div class="card-body" style="padding:2rem">
+        <h3 style="font-size:1.3rem; color:var(--primary); margin-bottom:1.5rem"><i class="fas fa-plus-circle"></i> Submit a Prayer Request</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you! Your prayer request has been submitted.'); this.reset();">
+          <div class="form-group">
+            <label>Prayer Request Title</label>
+            <input type="text" placeholder="Enter a title..." required>
+          </div>
+          <div class="form-group">
+            <label>Prayer Details</label>
+            <textarea placeholder="Share your prayer request..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Your Name (or Anonymous)</label>
+            <input type="text" placeholder="Anonymous" value="Anonymous">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Submit Prayer Request</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 WBJ Ministries. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

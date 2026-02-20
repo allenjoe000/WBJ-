@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../providers/auth_provider.dart';
+import '../ui/app_theme.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -21,53 +23,66 @@ class AboutScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Colors.deepPurple.shade700,
-                    Colors.deepPurple.shade400,
+                    AppColors.primary,
+                    AppColors.secondary,
                   ],
                 ),
               ),
               padding: const EdgeInsets.symmetric(vertical: 32),
               child: Column(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      'assets/images/logo.jpeg',
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: 100,
-                          height: 100,
-                          decoration: BoxDecoration(
-                            color: Colors.white24,
-                            borderRadius: BorderRadius.circular(12),
+                  Hero(
+                    tag: 'appLogo',
+                    child: Container(
+                      width: 140,
+                      height: 140,
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.3),
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
                           ),
-                          child: const Icon(
-                            Icons.church,
-                            size: 80,
-                            color: Colors.white,
-                          ),
-                        );
-                      },
+                        ],
+                      ),
+                      child: Image.asset(
+                        'assets/images/wbj_logo.png',
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            width: 140,
+                            height: 140,
+                            decoration: BoxDecoration(
+                              color: Colors.white24,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: const Icon(
+                              Icons.church,
+                              size: 80,
+                              color: Colors.white,
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
+                  Text(
                     'WBJ Ministries',
-                    style: TextStyle(
+                    style: GoogleFonts.montserrat(
                       color: Colors.white,
-                      fontSize: 24,
+                      fontSize: 28,
                       fontWeight: FontWeight.bold,
+                      letterSpacing: 1.0,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
+                  Text(
                     'Version 1.0.0',
-                    style: TextStyle(
+                    style: GoogleFonts.montserrat(
                       color: Colors.white70,
                       fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
@@ -209,10 +224,16 @@ class AboutScreen extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.red.shade600,
                         padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Logout',
-                        style: TextStyle(fontSize: 16),
+                        style: GoogleFonts.montserrat(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
@@ -254,10 +275,11 @@ class AboutScreen extends StatelessWidget {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: const TextStyle(
-        fontSize: 20,
+      style: GoogleFonts.montserrat(
+        fontSize: 22,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF3F2C70),
+        color: AppColors.primary,
+        letterSpacing: 0.5,
       ),
     );
   }
@@ -265,10 +287,11 @@ class AboutScreen extends StatelessWidget {
   Widget _buildSectionText(String text) {
     return Text(
       text,
-      style: TextStyle(
-        fontSize: 14,
+      style: GoogleFonts.montserrat(
+        fontSize: 15,
         color: Colors.grey.shade700,
         height: 1.6,
+        fontWeight: FontWeight.w500,
       ),
     );
   }
@@ -281,7 +304,7 @@ class AboutScreen extends StatelessWidget {
           width: 20,
           height: 20,
           decoration: BoxDecoration(
-            color: Colors.deepPurple.shade700,
+            color: AppColors.primary,
             shape: BoxShape.circle,
           ),
           child: const Icon(
@@ -323,17 +346,18 @@ class AboutScreen extends StatelessWidget {
       children: [
         Text(
           name,
-          style: const TextStyle(
+          style: GoogleFonts.montserrat(
             fontWeight: FontWeight.bold,
-            fontSize: 14,
+            fontSize: 15,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           role,
-          style: TextStyle(
+          style: GoogleFonts.montserrat(
             fontSize: 13,
             color: Colors.grey.shade600,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/sermon.dart';
+import '../ui/app_theme.dart';
 
 class SermonScreen extends StatefulWidget {
   const SermonScreen({super.key});
@@ -61,44 +64,61 @@ class _SermonScreenState extends State<SermonScreen> {
   Widget _buildSermonCard(Sermon sermon) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      elevation: 4,
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Thumbnail
-          Container(
-            height: 180,
-            color: Colors.grey.shade300,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.network(
-                  sermon.imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: Colors.grey.shade300,
-                      child: const Icon(Icons.video_library, size: 60),
-                    );
-                  },
-                ),
-                Positioned(
-                  right: 12,
-                  bottom: 12,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.deepPurple.shade700,
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    padding: const EdgeInsets.all(8),
-                    child: const Icon(
-                      Icons.play_arrow,
-                      color: Colors.white,
-                      size: 28,
+          // Thumbnail — tap to play
+          GestureDetector(
+            onTap: () => _showVideoPopup(context, sermon),
+            child: Container(
+              height: 180,
+              color: Colors.grey.shade300,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.network(
+                    'https://img.youtube.com/vi/${sermon.youtubeUrl}/hqdefault.jpg',
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color: Colors.grey.shade300,
+                        child: const Icon(Icons.video_library, size: 60),
+                      );
+                    },
+                  ),
+                  // Dark overlay
+                  Container(
+                    color: Colors.black.withOpacity(0.25),
+                  ),
+                  // Centered play icon
+                  Center(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.accent,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.3),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      padding: const EdgeInsets.all(16),
+                      child: const Icon(
+                        Icons.play_arrow_rounded,
+                        color: Colors.white,
+                        size: 36,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
 
@@ -111,9 +131,11 @@ class _SermonScreenState extends State<SermonScreen> {
                 // Title
                 Text(
                   sermon.title,
-                  style: const TextStyle(
-                    fontSize: 18,
+                  style: GoogleFonts.montserrat(
+                    fontSize: 19,
                     fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                    letterSpacing: 0.3,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -194,6 +216,151 @@ class _SermonScreenState extends State<SermonScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  /// Pops up a dialog with sermon info and opens YouTube
+  void _showVideoPopup(BuildContext context, Sermon sermon) {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Close',
+      barrierColor: Colors.black87,
+      transitionDuration: const Duration(milliseconds: 350),
+      pageBuilder: (context, anim1, anim2) {
+        return const SizedBox.shrink();
+      },
+      transitionBuilder: (context, anim1, anim2, child) {
+        final curve = CurvedAnimation(parent: anim1, curve: Curves.easeOutBack);
+        return ScaleTransition(
+          scale: curve,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
+              child: Material(
+                color: Colors.transparent,
+                child: Container(
+                  constraints: const BoxConstraints(maxWidth: 500),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade900,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.accent.withOpacity(0.3),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Close button
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8, right: 8),
+                        child: Align(
+                          alignment: Alignment.topRight,
+                          child: IconButton(
+                            icon: const Icon(Icons.close, color: Colors.white70),
+                            onPressed: () => Navigator.of(context).pop(),
+                          ),
+                        ),
+                      ),
+
+                      // Thumbnail
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.network(
+                            'https://img.youtube.com/vi/${sermon.youtubeUrl}/hqdefault.jpg',
+                            fit: BoxFit.cover,
+                            height: 200,
+                            width: double.infinity,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                height: 200,
+                                color: Colors.grey.shade800,
+                                child: const Icon(Icons.video_library, size: 60, color: Colors.white54),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Title & speaker
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Column(
+                          children: [
+                            Text(
+                              sermon.title,
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.montserrat(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              sermon.speaker,
+                              style: GoogleFonts.montserrat(
+                                fontSize: 14,
+                                color: Colors.white60,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Play on YouTube button
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton.icon(
+                            onPressed: () async {
+                              Navigator.of(context).pop();
+                              final ytAppUrl = Uri.parse('vnd.youtube://${sermon.youtubeUrl}');
+                              final ytWebUrl = Uri.parse('https://www.youtube.com/watch?v=${sermon.youtubeUrl}');
+                              if (await canLaunchUrl(ytAppUrl)) {
+                                await launchUrl(ytAppUrl);
+                              } else {
+                                await launchUrl(ytWebUrl, mode: LaunchMode.externalApplication);
+                              }
+                            },
+                            icon: const Icon(Icons.play_circle_fill, size: 24),
+                            label: Text(
+                              'Watch on YouTube',
+                              style: GoogleFonts.montserrat(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.red,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 

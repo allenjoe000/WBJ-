@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worship — WBJ Ministries</title>
+  <link rel="icon" href="assets/images/wbj_logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/images/wbj_logo.png" alt="WBJ Logo" class="nav-logo">
+      <span class="nav-title">WBJ <span>Ministries</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="scripture.html">Scripture</a></li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="worship.html">Worship</a></li>
+      <li><a href="prayer.html">Prayer</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <h1><i class="fas fa-music"></i> Worship Music</h1>
+  <p>Spirit-filled worship to draw you closer to God</p>
+</section>
+
+<!-- Video Modal -->
+<div class="modal-overlay" id="videoModal">
+  <button class="modal-close" onclick="closeVideo()"><i class="fas fa-times"></i></button>
+  <div class="modal">
+    <div class="modal-video">
+      <iframe id="videoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>WBJ Ministries Originals</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="card-grid card-grid-3">
+
+      <!-- Yehova Yireh -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('znVUUtIOHNY')">
+          <img src="https://img.youtube.com/vi/znVUUtIOHNY/hqdefault.jpg" alt="Yehova Yireh">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Yehova Yireh</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> WBJ Ministries</p>
+          <p class="desc">A beautiful worship song celebrating God's provision.</p>
+        </div>
+      </div>
+
+      <!-- Parigariyea -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('sb8CFmvpJ64')">
+          <img src="https://img.youtube.com/vi/sb8CFmvpJ64/hqdefault.jpg" alt="Parigariyea">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Parigariyea</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> WBJ Ministries</p>
+          <p class="desc">A heartfelt worship song lifting praises to the Lord.</p>
+        </div>
+      </div>
+
+      <!-- Padippu Ill Un Ethirkalam -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('LgBnHh37NtA')">
+          <img src="https://img.youtube.com/vi/LgBnHh37NtA/hqdefault.jpg" alt="Padippu Ill Un Ethirkalam">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Padippu Ill Un Ethirkalam</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> WBJ Ministries</p>
+          <p class="desc">An inspiring Tamil worship song about faith and future hope.</p>
+        </div>
+      </div>
+
+      <!-- Nasareyane -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('tXL0-CVEPEQ')">
+          <img src="https://img.youtube.com/vi/tXL0-CVEPEQ/hqdefault.jpg" alt="Nasareyane">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Nasareyane</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> WBJ Ministries</p>
+          <p class="desc">A powerful Tamil worship song exalting Jesus of Nazareth.</p>
+        </div>
+      </div>
+
+      <!-- Nazarethu Oorula -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('2310wOspGdc')">
+          <img src="https://img.youtube.com/vi/2310wOspGdc/hqdefault.jpg" alt="Nazarethu Oorula">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Nazarethu Oorula</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> WBJ Ministries</p>
+          <p class="desc">A devotional Tamil song about the town of Nazareth and Jesus' life.</p>
+        </div>
+      </div>
+
+      <!-- Uyirthenzhunthare -->
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('2YCBRuLqs8A')">
+          <img src="https://img.youtube.com/vi/2YCBRuLqs8A/hqdefault.jpg" alt="Uyirthenzhunthare">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Uyirthenzhunthare</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> WBJ Ministries</p>
+          <p class="desc">A joyful Tamil worship song celebrating the resurrection of Christ.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Classic Hymns -->
+    <div class="section-header fade-up" style="margin-top:4rem">
+      <h2>Classic Hymns</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="card-grid card-grid-3">
+
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('CDdvReNKKuk')">
+          <img src="https://img.youtube.com/vi/CDdvReNKKuk/hqdefault.jpg" alt="Amazing Grace">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Amazing Grace</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> Traditional</p>
+          <p class="desc">A timeless hymn of God's grace and redemption.</p>
+        </div>
+      </div>
+
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('0k1pExLEOuI')">
+          <img src="https://img.youtube.com/vi/0k1pExLEOuI/hqdefault.jpg" alt="Great Is Thy Faithfulness">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>Great Is Thy Faithfulness</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> Traditional</p>
+          <p class="desc">Celebrating God's faithfulness in all circumstances.</p>
+        </div>
+      </div>
+
+      <div class="video-card fade-up">
+        <div class="video-thumb" onclick="openVideo('pWAkMWIhuGQ')">
+          <img src="https://img.youtube.com/vi/pWAkMWIhuGQ/hqdefault.jpg" alt="How Great Thou Art">
+          <div class="play-overlay"><div class="play-icon"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="video-info">
+          <h3>How Great Thou Art</h3>
+          <p class="artist"><i class="fas fa-microphone"></i> Carl Boberg</p>
+          <p class="desc">A powerful declaration of God's greatness and majesty.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>© 2026 WBJ Ministries. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
